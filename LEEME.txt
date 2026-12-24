@@ -1,0 +1,2 @@
+Suba toda la carpeta (con img) a un hosting estático. Para probar, abra index.html.
+Textos: index.html y app.js. Colores: estilo.css.

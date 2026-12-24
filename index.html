@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Felices Fiestas, Luis</title>
+  <meta name="description" content="Tarjeta interactiva de Navidad y Año Nuevo de Luis, con foto, nieve, música y cuenta regresiva al 2027.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Great+Vibes&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <!-- Sobre de bienvenida -->
+  <div id="sobre" role="dialog" aria-modal="true" aria-label="Bienvenida de la tarjeta">
+    <div class="sobre-deco" aria-hidden="true">✨ 🎄 ✨</div>
+    <p class="sobre-sub">Tenés un saludo especial de</p>
+    <h2 class="sobre-tit">Luis</h2>
+    <div class="sello sello-sobre">
+      <img src="img/logo.png" alt="Logo L.I.C.P.">
+    </div>
+    <button id="abrir" class="btn-primario">Abrir la tarjeta</button>
+  </div>
+
+  <!-- Lienzo de nieve y fuegos artificiales -->
+  <canvas id="c" aria-hidden="true"></canvas>
+
+  <!-- Guirnalda superior -->
+  <div class="luces" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <main class="tarjeta-marco">
+    <header class="cabecera">
+      <div class="sello">
+        <img src="img/logo.png" alt="Logo L.I.C.P.">
+      </div>
+      <h1 class="titulo-script">Feliz Navidad<br><span>y próspero Año Nuevo</span></h1>
+      <p class="firma-top">Con todo mi cariño, Luis</p>
+    </header>
+
+    <!-- Marco dorado de la foto -->
+    <figure class="foto-marco">
+      <div class="foto-borde">
+        <img class="foto" src="img/foto.jpg" alt="Luis, de traje azul, con árboles de Navidad de fondo">
+      </div>
+    </figure>
+
+    <!-- Mensaje principal estilo pergamino -->
+    <section class="pergamino" aria-label="Mensaje de Luis">
+      <p class="saludo-inicial">Querida familia, queridos amigos y compañeros:</p>
+      <p>En estas fiestas quiero agradecerles por acompañarme un año más. Que en cada casa haya salud, paz y una mesa compartida, y que el 2027 llegue con trabajo, alegrías y muchos motivos para volver a encontrarnos.</p>
+      <div class="separador" aria-hidden="true">✦ 🎁 ✦</div>
+      <p class="firma">Con todo mi cariño, Luis</p>
+    </section>
+
+    <!-- Mención institucional -->
+    <section class="instituciones">
+      <p class="inst-intro">Y un saludo especial a quienes comparten conmigo la tarea de cuidar:</p>
+      <div class="lugares">
+        <span>Hospital Privado Nuestra Señora de la Merced</span>
+        <span class="punto" aria-hidden="true">•</span>
+        <span>IRT Medicina para Empresas</span>
+      </div>
+    </section>
+
+    <!-- Selector personalizado -->
+    <section class="panel">
+      <h2>Este saludo es para vos</h2>
+      <p class="panel-sub">¿Quién sos?</p>
+      <div id="quien" class="btn-grupo">
+        <button type="button" class="btn-oro">Familia</button>
+        <button type="button" class="btn-oro">Amigos</button>
+        <button type="button" class="btn-oro">Compañeros</button>
+      </div>
+      <p id="para" class="msj" aria-live="polite"></p>
+    </section>
+
+    <!-- Regalos interactivos -->
+    <section class="panel">
+      <h2>Elegí un regalo</h2>
+      <div id="regalos" class="regalos-grid">
+        <button type="button" aria-label="Regalo 1">🎁</button>
+        <button type="button" aria-label="Regalo 2">🎁</button>
+        <button type="button" aria-label="Regalo 3">🎁</button>
+      </div>
+      <p id="premio" class="msj" aria-live="polite"></p>
+    </section>
+
+    <!-- Árbol interactivo -->
+    <section class="panel">
+      <h2>Decorá el arbolito</h2>
+      <p id="cont" class="panel-sub">Tocá el árbol para colgar 10 adornos</p>
+      <div class="arbol-wrap">
+        <div id="arbol" role="button" tabindex="0" aria-label="Colgar un adorno en el árbol">
+          <div class="copa c1"></div>
+          <div class="copa c2"></div>
+          <div class="copa c3"></div>
+          <div class="tronco"></div>
+        </div>
+      </div>
+      <button id="reset" type="button" class="btn-secundario">Empezar de nuevo</button>
+    </section>
+
+    <!-- Cuenta regresiva -->
+    <section class="panel panel-cuenta">
+      <h2 id="tit">Para recibir el 2027 faltan</h2>
+      <div class="cuenta" id="cuenta"></div>
+      <p id="deseo" class="deseo-txt" aria-live="polite">¿Qué le deseás al año que viene?</p>
+      <div class="btn-grupo">
+        <button id="pedir" type="button" class="btn-primario">Recibir un deseo</button>
+        <button id="musica" type="button" class="btn-oro">Activar música</button>
+      </div>
+    </section>
+
+    <footer class="pie">
+      <p>¡Feliz 2027! • Salud, Paz y Esperanza</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
