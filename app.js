@@ -89,11 +89,12 @@ function fuegos(cantidad = 3) {
   }
 }
 
-/* Abrir tarjeta */
+/* Abrir tarjeta (y arrancar la música automáticamente) */
 $("abrir").addEventListener("click", () => {
   $("sobre").classList.add("fuera");
   window.scrollTo({ top: 0, behavior: "instant" });
   fuegos(4);
+  iniciarMusica();
 });
 
 /* Deseos */
@@ -139,14 +140,8 @@ let audio, timer;
 const E = 659, G = 784, C = 523, D = 587, F = 698;
 const notas = [E,E,E,0, E,E,E,0, E,G,C,D,E,0,0,0, F,F,F,F,F,E,E,E,E,D,D,E,D,0,G,0];
 
-$("musica").addEventListener("click", e => {
-  if (timer) {
-    clearInterval(timer);
-    timer = 0;
-    e.target.textContent = "Activar música";
-    e.target.classList.remove("activo");
-    return;
-  }
+function iniciarMusica() {
+  if (timer) return;
   audio = audio || new (window.AudioContext || window.webkitAudioContext)();
   audio.resume();
   let i = 0;
@@ -164,9 +159,7 @@ $("musica").addEventListener("click", e => {
     o.start(t);
     o.stop(t + 0.5);
   }, 270);
-  e.target.textContent = "Pausar música";
-  e.target.classList.add("activo");
-});
+}
 
 /* Saludo personalizado */
 const mensajes = {
